@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Poppu!</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #4CAF50;
+    background: linear-gradient(135deg, #66BB6A 0%, #43A047 50%, #2E7D32 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .poppu-image {
+    width: min(320px, 60vw);
+    height: auto;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.2));
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .title {
+    font-size: clamp(32px, 8vw, 72px);
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow:
+      0 4px 0 #2E7D32,
+      0 6px 12px rgba(0,0,0,0.3);
+    letter-spacing: 2px;
+    text-align: center;
+    animation: popIn 0.6s ease-out 0.3s both;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .subtitle {
+    font-size: clamp(14px, 3vw, 20px);
+    color: #C8E6C9;
+    font-weight: 500;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    letter-spacing: 1px;
+    animation: fadeIn 0.6s ease-out 0.6s both;
+  }
+
+  /* Sparkles */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    animation: sparkleFloat 3s ease-in-out infinite;
+  }
+  @keyframes sparkleFloat {
+    0%, 100% { opacity: 0; transform: translateY(0) scale(0); }
+    20% { opacity: 1; }
+    50% { opacity: 1; transform: translateY(-60px) scale(1); }
+    80% { opacity: 0; transform: translateY(-120px) scale(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <img class="poppu-image" src="poppu.png" alt="Poppu smiling" />
+  <h1 class="title">HELLO POPPU</h1>
+  <p class="subtitle">✨ Explorer Fox ✨</p>
+</div>
+
+<script>
+// Floating sparkles
+function createSparkle() {
+  const sparkle = document.createElement('div');
+  sparkle.className = 'sparkle';
+  sparkle.textContent = ['✦','✧','⋆','✶','·'][Math.floor(Math.random()*5)];
+  sparkle.style.left = Math.random() * 100 + '%';
+  sparkle.style.top = (70 + Math.random() * 30) + '%';
+  sparkle.style.fontSize = (12 + Math.random() * 20) + 'px';
+  sparkle.style.color = ['#FFD54F','#FFFFFF','#A5D6A7','#FFE082'][Math.floor(Math.random()*4)];
+  sparkle.style.animationDelay = Math.random() * 2 + 's';
+  sparkle.style.animationDuration = (2 + Math.random() * 3) + 's';
+  document.body.appendChild(sparkle);
+  
+  setTimeout(() => sparkle.remove(), 5000);
+}
+
+// Create sparkles periodically
+setInterval(createSparkle, 600);
+// Initial burst
+for (let i = 0; i < 8; i++) {
+  setTimeout(createSparkle, i * 150);
+}
+</script>
+</body>
+</html>
